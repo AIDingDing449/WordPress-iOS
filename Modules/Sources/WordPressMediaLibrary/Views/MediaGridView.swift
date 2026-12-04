@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// Pure grid rendering of media items. Takes the items and the aspect-ratio
-/// mode directly (no view model) so it can back both the library grid and the
-/// search-results grid.
-struct MediaGridView: View {
+/// Pure grid layout for media items. Takes the items and the aspect-ratio mode
+/// directly (no view model) and a per-item cell builder, so it can back both
+/// the library grid (rich cells: detail push, selection badges, pending-delete
+/// overlays) and the search-results grid (detail-push cells).
+struct MediaGridView<Cell: View>: View {
     let items: [MediaGridItem]
     let isAspectRatioMode: Bool
+    @ViewBuilder let cell: (MediaGridItem) -> Cell
 
     private var spacing: CGFloat { isAspectRatioMode ? 8 : 2 }
 
@@ -14,7 +16,7 @@ struct MediaGridView: View {
             ScrollView {
                 LazyVGrid(columns: columns(forWidth: proxy.size.width), spacing: spacing) {
                     ForEach(items) { item in
-                        MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                        cell(item)
                     }
                 }
                 .padding(.top, spacing)

@@ -4,17 +4,64 @@ import WordPressCore
 import WordPressData
 import WordPressMediaLibrary
 
-/// Single source of truth for routing into the V2 Media Library. Both V1
-/// entry points (BlogDetailsViewController.showMediaLibrary and
-/// DashboardQuickActionsCardCell .media case) call this helper. Returns nil
-/// when either the FeatureFlag is off or the site can't construct a
-/// WordPressSite, so the caller's V1 fall-through is a one-liner.
+/// Single source of truth for routing into the V2 Media Library. The SwiftUI
+/// blog menu uses `makeView`; the UIKit entry points
+/// (BlogDetailsViewController.showMediaLibrary and DashboardQuickActionsCardCell
+/// .media case) use `makeViewController`. Both return nil when either the
+/// FeatureFlag is off or the site can't construct a WordPressSite, so the
+/// caller's V1 fall-through is a one-liner.
 @MainActor
 enum MediaLibraryRouting {
     static func makeViewController(
         for blog: Blog,
         baseAnalyticsProperties: [String: Any]
     ) -> UIViewController? {
+        guard let dependencies = makeDependencies(for: blog, baseAnalyticsProperties: baseAnalyticsProperties) else {
+            return nil
+        }
+        return MediaLibraryHostingController.make(
+            client: dependencies.client,
+            tracker: dependencies.tracker,
+            uploader: dependencies.uploader,
+            webPageFactory: MediaDetailWebPageFactoryAdapter(blog: blog),
+            shareService: MediaDetailShareServiceAdapter(blog: blog),
+            noticePresenter: MediaNoticePresenterAdapter(),
+            capabilities: capabilities(for: blog),
+            externalPickerOptions: externalPickerOptions(for: blog)
+        )
+    }
+
+    static func makeView(
+        for blog: Blog,
+        baseAnalyticsProperties: [String: Any]
+    ) -> MediaLibraryScreen? {
+        guard let dependencies = makeDependencies(for: blog, baseAnalyticsProperties: baseAnalyticsProperties) else {
+            return nil
+        }
+        return MediaLibraryScreen(
+            client: dependencies.client,
+            tracker: dependencies.tracker,
+            uploader: dependencies.uploader,
+            webPageFactory: MediaDetailWebPageFactoryAdapter(blog: blog),
+            shareService: MediaDetailShareServiceAdapter(blog: blog),
+            noticePresenter: MediaNoticePresenterAdapter(),
+            capabilities: capabilities(for: blog),
+            externalPickerOptions: externalPickerOptions(for: blog)
+        )
+    }
+
+    private static func capabilities(for blog: Blog) -> MediaLibraryCapabilities {
+        MediaLibraryCapabilities(
+            supportsAltEditing: blog.supports(.mediaAltEditing),
+            supportsMetadataEditing: blog.supports(.mediaMetadataEditing),
+            supportsDeletion: blog.supports(.mediaDeletion)
+        )
+    }
+
+    private static func makeDependencies(
+        for blog: Blog,
+        baseAnalyticsProperties: [String: Any]
+    ) -> (client: WordPressClient, tracker: MediaTrackerAdapter, uploader: MediaUploader)? {
         guard FeatureFlag.mediaLibraryV2.enabled,
             let site = try? WordPressSite(blog: blog)
         else {
@@ -38,12 +85,7 @@ enum MediaLibraryRouting {
             return nil
         }
 
-        return MediaLibraryHostingController.make(
-            client: client,
-            tracker: tracker,
-            uploader: uploader,
-            externalPickerOptions: externalPickerOptions(for: blog)
-        )
+        return (client, tracker, uploader)
     }
 
     /// Internal helper so tests can assert the option array without UI introspection.
