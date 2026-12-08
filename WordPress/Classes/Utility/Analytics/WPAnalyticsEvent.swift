@@ -595,6 +595,12 @@ import WordPressShared
     case freeToPaidPlansDashboardCardMenuTapped
     case freeToPaidPlansDashboardCardHidden
 
+    // Design Card
+    case designCardShown
+    case designCardTapped
+    case designCardHidden
+    case designCardDesignApplied
+
     // Voice to Content (aka "Post from Audio")
     case voiceToContentSheetShown
     case voiceToContentButtonStartRecordingTapped
@@ -643,6 +649,8 @@ import WordPressShared
     case applicationPasswordReauthPrompted
 
     case wpcomWebSignIn
+    case wpcomSignInGateShown
+    case wpcomSignInGateDismissed
 
     // MARK: - Jetpack Stats
 
@@ -1737,6 +1745,16 @@ import WordPressShared
         case .freeToPaidPlansDashboardCardMenuTapped:
             return "free_to_paid_plan_dashboard_card_menu_tapped"
 
+        // Design Card
+        case .designCardShown:
+            return "design_card_shown"
+        case .designCardTapped:
+            return "design_card_tapped"
+        case .designCardHidden:
+            return "design_card_hidden"
+        case .designCardDesignApplied:
+            return "design_card_design_applied"
+
         // Voice to Content (aka "Post from Audio")
         case .voiceToContentSheetShown:
             return "voice_to_content_sheet_shown"
@@ -1811,6 +1829,10 @@ import WordPressShared
 
         case .wpcomWebSignIn:
             return "wpcom_web_sign_in"
+        case .wpcomSignInGateShown:
+            return "wpcom_sign_in_gate_shown"
+        case .wpcomSignInGateDismissed:
+            return "wpcom_sign_in_gate_dismissed"
 
         // MARK: - Jetpack Stats
 
