@@ -1,5 +1,11 @@
-Nous avons corrigé quelques bugs.
+Vous pouvez désormais révoquer les mots de passe d’application utilisés par d’autres applications. Ouvrez-en un dans Mots de passe d’applications et touchez « Révoquer ». Le mot de passe utilisé par WordPress reste en place.
 
-- Les catégories et les étiquettes fonctionnent désormais correctement sur les sites auto-hébergés.
-- Le texte sur l’écran des rappels de blog est visible en mode sombre. Plus besoin de jouer à cache-cache.
-- Vous ne verrez plus d’erreur lors du choix d’un site à partir d’une action de feuille de partage lorsque vos sites sont encore en cours de chargement. Nous avons également mis à jour le design du sélecteur de site pour qu’il corresponde à d’autres zones de l’application, un chantier qui était devenu indispensable.
+Si vous utilisez l’éditeur de blocs expérimental, les Outils d’écriture appliquent désormais leurs reformulations et corrections directement dans votre article. L’éditeur ne pense plus que vous avez modifié un article que vous avez seulement ouvert. Les vidéos VideoPress restent également telles quelles. Vous en voyez un aperçu et pouvez modifier les réglages de la vidéo sur le Web.
+
+Curieux de découvrir une personne qui a aimé un article ? Touchez son nom pour ouvrir son profil, puis touchez « S’abonner » pour suivre son site sans quitter la liste des Mentions J’aime.
+
+Quelques autres changements que vous remarquerez peut-être :
+
+- La connexion à WordPress.com prend moins de temps, surtout lorsque votre appareil est occupé par d’autres tâches.
+- Si le serveur de votre site auto-hébergé bloque la connexion par mot de passe d’application, l’application n’en crée plus un nouveau à chaque visite.
+- Les conversations avec le support ont désormais un titre, et l’objet s’affiche au-dessus de l’état. La touche Retour du clavier du chat ne ressemble plus à un bouton d’envoi.
